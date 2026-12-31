@@ -18,7 +18,7 @@ jobs:
             target: x86_64-apple-darwin
             bundles: app,dmg
             artifact: OrbisWrapped-macOS-x86_64
-          - os: macos-14
+          - os: macos-15
             target: aarch64-apple-darwin
             bundles: app,dmg
             artifact: OrbisWrapped-macOS-arm64
