@@ -51,7 +51,7 @@ export function parseGoldHEN(input) {
   if (typeof input === "string") {
     const trimmed=input.trim();
     if (!trimmed) return {games:[],errors:[]};
-    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+    if (trimmed.startsWith("{") || /^\\[\\s*[\\[{]/.test(trimmed)) {
       let parsed; try { parsed=JSON.parse(trimmed); } catch { return {games:[],errors:[{line:0,reason:"Invalid JSON"}]}; }
       const root=Array.isArray(parsed)?parsed:(parsed.games ?? parsed.titles ?? parsed.stats ?? parsed);
       if (Array.isArray(root)) records=root.map((x)=>[x.title_id ?? x.id ?? x.TitleID ?? x.titleId,x]);
