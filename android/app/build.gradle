@@ -1,0 +1,36 @@
+plugins { id 'com.android.application'; id 'com.chaquo.python' }
+
+def shared = "$buildDir/shared"
+android {
+    namespace 'io.orbis.wrapped'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.orbis.wrapped'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    }
+    sourceSets.main {
+        assets.srcDirs += "$shared/assets"
+        res.srcDirs += "$shared/res"
+    }
+}
+chaquopy {
+    defaultConfig { version '3.11' }
+    sourceSets { main { srcDir "$shared/py" } }
+}
+// Reuse the desktop code so there is only one copy to maintain.
+tasks.register('prepareShared') {
+    doLast {
+        delete shared
+        def root = rootDir.parentFile
+        copy { from root; include 'server.py', 'collector.py'; into "$shared/py" }
+        copy { from "$root/web"; into "$shared/assets/web" }
+        copy { from "$root/web/logo.png"; into "$shared/res/drawable-nodpi"; rename { 'logo.png' } }
+        new File("$shared/assets/web/style.css") << file('overlay/android.css').text
+        new File("$shared/assets/web/app.js") << file('overlay/android.js').text
+    }
+}
+preBuild.dependsOn 'prepareShared'
