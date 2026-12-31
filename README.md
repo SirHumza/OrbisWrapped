@@ -10,7 +10,7 @@ Open the GitHub Pages site, or serve this directory with any static HTTP server:
 python3 -m http.server 4173
 ```
 
-Then visit http://localhost:4173. No backend, account, npm install, or build step is required. The application is mobile-friendly and works as a static site.
+Then visit http://localhost:4173. No backend, account, npm install, or build step is required. The application is mobile-friendly and works as a static site. To publish it on GitHub Pages, open **Settings → Pages** and set the build source to **GitHub Actions**; the deployment workflow runs on pushes to `main`.
 
 ## Import your data
 
