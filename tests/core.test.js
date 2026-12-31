@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {parseLedger,parseGoldHEN,mergeSources,buildWrapped,formatDuration,validateBackup,makeBackup} from "../core.js";
+test("ledger aggregates repeated title rows and session counts",()=>{const r=parseLedger("CUSA00001 Ghost of Tsushima 3600\nCUSA00001 Ghost of Tsushima 1800\n");assert.equal(r.games.length,1);assert.equal(r.games[0].seconds,5400);assert.equal(r.games[0].sessions,2);});
+test("ledger rejects malformed rows without losing valid data",()=>{const r=parseLedger("bad row\nCUSA00002 GTA V 90");assert.equal(r.games.length,1);assert.equal(r.errors.length,1);});
+test("GoldHEN INI reads seconds and HH:MM:SS",()=>{const r=parseGoldHEN("[CUSA00001]\nTitle=Game\nTime_Played=01:02:03\nGame_Starts=4");assert.equal(r.games[0].seconds,3723);assert.equal(r.games[0].sessions,4);});
+test("GoldHEN JSON accepts keyed and array records",()=>{assert.equal(parseGoldHEN('{"CUSA00001":{"Time_Played":90}}').games[0].seconds,90);assert.equal(parseGoldHEN('[{"id":"CUSA00002","timePlayed":120}]').games[0].seconds,120);});
+test("orbisRPC overrides GoldHEN totals without double counting sessions",()=>{const g=mergeSources([{id:"CUSA00001",name:"Game",seconds:100,sessions:3}],[{id:"CUSA00001",name:"Game",seconds:80,sessions:9}]);assert.equal(g[0].seconds,100);assert.equal(g[0].sessions,3);});
+test("wrapped totals and ordering are deterministic",()=>{const s=buildWrapped([{id:"A",name:"A",seconds:7200,sessions:2},{id:"B",name:"B",seconds:3600,sessions:1}]);assert.equal(s.totalSeconds,10800);assert.equal(s.totalSessions,3);assert.equal(s.top.id,"A");assert.equal(s.games.length,2);});
+test("duration formatting handles large totals",()=>{assert.equal(formatDuration(3661),"1h 1m");assert.equal(formatDuration(600),"10m");});
+test("backup round trip validates and rejects unrelated JSON",()=>{const b=makeBackup({games:[{id:"CUSA00001",name:"Game",seconds:12,sessions:1}]});assert.equal(validateBackup(b)[0].seconds,12);assert.throws(()=>validateBackup({hello:true}));});
