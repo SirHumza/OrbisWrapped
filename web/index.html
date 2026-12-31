@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbis Wrapped — Your gaming story, wrapped.</title>
+<meta name="theme-color" content="#04050b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306091a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2334d8ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff2e88'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- SETUP -->
+<main id="setup" class="screen">
+  <section class="setup-hero">
+    <div class="orb-stage" aria-hidden="true">
+      <span class="orb-halo"></span>
+      <span class="orb-core"></span>
+      <span class="orb-ring ring-a"></span>
+      <span class="orb-ring ring-b"></span>
+      <span class="orb-ring ring-c"></span>
+      <svg class="orb-shape shape-tri" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L37 34 H3 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>
+      <svg class="orb-shape shape-cir" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+      <svg class="orb-shape shape-x" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8 L32 32 M32 8 L8 32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      <svg class="orb-shape shape-sq" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+    </div>
+    <div class="setup-brand">
+      <div class="eyebrow">PS4 GAMING RECAP · ALL-TIME EDITION</div>
+      <h1 class="wordmark">ORBIS<br><span>WRAPPED</span></h1>
+      <p class="tagline">Your gaming story, wrapped. Read straight from your PS4 with GoldHEN FTP, then played back as a full-screen story.</p>
+      <ul class="hero-points">
+        <li><b>01</b> Read-only on your console</li>
+        <li><b>02</b> Game names from app.db</li>
+        <li><b>03</b> 100% local · nothing uploaded</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="setup-panel">
+    <div id="saved-card" class="saved-card hidden">
+      <div class="saved-top">
+        <span class="pulse-dot"></span>
+        <span class="mono-label">SAVED RECAP READY</span>
+      </div>
+      <div class="saved-title">Your last snapshot is on this computer.</div>
+      <div id="saved-meta" class="saved-meta"></div>
+      <div class="saved-actions">
+        <button id="btn-saved" class="btn btn-primary" type="button">Open saved recap <span>→</span></button>
+        <a class="btn btn-ghost" href="/api/export" download>Export data</a>
+      </div>
+    </div>
+
+    <div class="panel-head">
+      <div class="eyebrow">START A NEW RECAP</div>
+      <h2>Plug into your PS4.</h2>
+      <p>GoldHEN FTP runs on port <code>2121</code> with anonymous login. Your PS4 must be awake.</p>
+    </div>
+
+    <form id="connect-form" autocomplete="off">
+      <div class="field-row">
+        <label class="field field-host">
+          <span>PS4 IP ADDRESS</span>
+          <input id="host" name="host" type="text" inputmode="decimal" placeholder="192.168.1.13" spellcheck="false" required>
+        </label>
+        <label class="field field-port">
+          <span>FTP PORT</span>
+          <input id="port" name="port" type="number" value="2121" min="1" max="65535" inputmode="numeric">
+        </label>
+      </div>
+      <button id="connect-btn" class="btn btn-primary btn-wide" type="submit">
+        <span class="btn-label">Connect to PS4</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <div id="status" class="status hidden" role="status" aria-live="polite">
+        <span class="spinner"></span><span id="status-text">Connecting…</span>
+      </div>
+      <div id="error" class="error-box hidden" role="alert"></div>
+    </form>
+
+    <div class="divider"><span>OR</span></div>
+
+    <div class="import-zone">
+      <div class="import-copy">
+        <div class="mono-label">IMPORT EXISTING DATA</div>
+        <p>Select GoldHEN <code>.ini</code> stats, <code>app.db</code>, or an orbisRPC <code>playtime.log</code>. You can also load a saved <code>.json</code> export.</p>
+      </div>
+      <input id="import-input" type="file" multiple accept=".ini,.db,.log,.json" hidden>
+      <div class="import-actions">
+        <button id="import-pick" class="btn btn-ghost" type="button">Choose files</button>
+        <button id="import-btn" class="btn btn-primary" type="button" disabled>Build Wrapped</button>
+      </div>
+      <div id="import-names" class="import-names"></div>
+    </div>
+
+    <p class="panel-foot">Orbis Wrapped never edits your console. Saved data stays in a local folder on this computer.</p>
+  </section>
+</main>
+
+<!-- GENERATING -->
+<div id="generating" class="overlay hidden" role="status" aria-live="polite">
+  <div class="gen-orb" aria-hidden="true"><span></span></div>
+  <div class="gen-brand">ORBIS <span>WRAPPED</span></div>
+  <div id="gen-title" class="gen-title">Pulling your story together…</div>
+  <div class="gen-progress"><i id="gen-bar"></i></div>
+  <ul id="gen-steps" class="gen-steps"></ul>
+</div>
+
+<!-- EXPERIENCE -->
+<main id="experience" class="hidden" aria-live="polite">
+  <header class="exp-top">
+    <div id="progress" class="progress" aria-label="Story progress"></div>
+    <button id="menu-btn" class="icon-btn" type="button" aria-label="Back to menu" title="Back to menu">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 10v9h12v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+  <div id="slides" class="deck"></div>
+  <nav id="nav" class="exp-nav" aria-label="Story navigation">
+    <button id="prev-btn" class="nav-btn" type="button" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Back</span>
+    </button>
+    <div id="counter" class="nav-counter"><span id="cur-num">01</span><i>/</i><span id="total-num">01</span></div>
+    <button id="next-btn" class="nav-btn nav-next" type="button" aria-label="Next slide">
+      <span>Next</span>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>
