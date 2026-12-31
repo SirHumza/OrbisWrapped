@@ -1,5 +1,8 @@
 name: Desktop builds
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
@@ -93,10 +96,45 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist-artifacts
-          find desktop/src-tauri/target -path "*/bundle/*" -type f \( -name "*.dmg" -o -name "*.msi" -o -name "*.exe" -o -name "*.deb" -o -name "*.AppImage" \) -exec cp {} dist-artifacts/ \;
+          find desktop/src-tauri/target -path "*/bundle/*" -type f \( -name "Orbis Wrapped*.dmg" -o -name "Orbis Wrapped*.msi" -o -name "Orbis Wrapped*.exe" -o -name "Orbis Wrapped*.deb" -o -name "Orbis Wrapped*.AppImage" \) -exec cp {} dist-artifacts/ \;
           ls -la dist-artifacts
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
           path: dist-artifacts/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Prepare release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p final
+          shopt -s nullglob
+          for f in artifacts/*.dmg; do
+            if [[ "$f" == *_x64.dmg ]]; then
+              cp "$f" "final/OrbisWrapped-${VERSION}-macOS-x86_64.dmg"
+            else
+              cp "$f" "final/OrbisWrapped-${VERSION}-macOS-arm64.dmg"
+            fi
+          done
+          for f in artifacts/*-setup.exe; do cp "$f" "final/OrbisWrapped-${VERSION}-Windows-x64-Setup.exe"; done
+          for f in artifacts/*_en-US.msi; do cp "$f" "final/OrbisWrapped-${VERSION}-Windows-x64.msi"; done
+          for f in artifacts/*.deb; do cp "$f" "final/OrbisWrapped-${VERSION}-Linux-x64.deb"; done
+          for f in artifacts/*.AppImage; do cp "$f" "final/OrbisWrapped-${VERSION}-Linux-x64.AppImage"; done
+          ls -lh final
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: final/*
+          generate_release_notes: true

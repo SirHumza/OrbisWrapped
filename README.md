@@ -36,7 +36,7 @@ Questions, feedback, or just want to show off your poster? [Jump into the Discor
 
 ## Download
 
-Grab the build for your computer from the [Desktop builds workflow](https://github.com/SirHumza/OrbisWrapped/actions/workflows/desktop.yml):
+Grab the latest build for your computer from [Releases](https://github.com/SirHumza/OrbisWrapped/releases/latest):
 
 | Platform | Build |
 | --- | --- |
@@ -119,7 +119,7 @@ npx tauri build
 
 Bundles land in `desktop/src-tauri/target/release/bundle/`.
 
-Push to `main` or run **Desktop builds** in GitHub Actions to build macOS, Windows, and Linux installers on real runners. The workflow uploads one artifact per platform.
+Push a tag like `v1.0.1` to build macOS, Windows, and Linux installers on real runners and publish them to a GitHub Release. Pushing to `main` builds artifacts without making a release.
 
 ## Tests
 
