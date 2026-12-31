@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbis Wrapped — Your PlayStation year. Unwrapped.</title>
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- LANDING / SETUP -->
+<main id="setup" class="landing">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Orbis Wrapped home">
+      <img class="brand-mark" src="/logo.png" alt="" width="36" height="36">
+      <span class="brand-word">ORBIS <b>WRAPPED</b></span>
+      <span class="brand-tag">PS4</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#preview">Preview</a>
+      <a href="#start">Connect</a>
+      <a href="https://github.com/SirHumza" target="_blank" rel="noopener">Made by SirHumza <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span class="tick" aria-hidden="true"></span> PS4 GAMING RETROSPECTIVE · GOLDHEN STATS</p>
+      <h1 class="hero-title">YOUR PLAYSTATION YEAR.<br><span class="title-mark">UNWRAPPED.</span></h1>
+      <p class="hero-lead">The games you couldn't put down. The hours you sank into them. Your PS4 has been keeping score — we turn it into a story you can swipe through and post.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#start" id="hero-connect">Connect PS4 <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-outline" href="#start" id="hero-import">Import data</a>
+      </div>
+      <p class="hero-fine">Read-only on your console · Everything runs and stays on this computer</p>
+    </div>
+    <div class="hero-collage" id="hero-collage" aria-label="A preview of your Wrapped cards">
+      <div class="collage-card main-card">
+        <div class="art-slot fallback-art" style="--h:215"><span>?</span></div>
+        <div class="art-strip"><span>#1 · YOUR MAIN GAME</span><b>Connect to reveal</b></div>
+      </div>
+      <div class="collage-card side-card">
+        <div class="side-art fallback-art" style="--h:330"><span>TOP 5</span></div>
+        <span class="mini-label">YOUR TOP FIVE</span>
+      </div>
+      <div class="collage-stat">
+        <small>TOTAL PLAYTIME</small>
+        <strong>—</strong>
+        <span>Once your PS4 connects</span>
+      </div>
+      <div class="collage-sticker">YOUR YEAR<br>IN GAME FORM</div>
+    </div>
+  </section>
+
+  <section id="preview" class="preview">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">WHAT YOU GET</p>
+        <h2 class="section-title">NOT A DASHBOARD.<br>A STORY.</h2>
+      </div>
+      <p class="section-note">Your Wrapped plays back one screen at a time — main game, top five, the weird stats in between, and a poster at the end. Here's what it looks like.</p>
+    </div>
+    <div id="preview-grid" class="preview-grid">
+      <article class="pv-card pv-main">
+        <div class="pv-label">01 · YOUR MAIN GAME</div>
+        <div class="pv-art fallback-art" style="--h:215"><span>?</span></div>
+        <div class="pv-main-foot"><strong>Connect to reveal</strong><span>The one you couldn't put down</span></div>
+      </article>
+      <article class="pv-card pv-top5">
+        <div class="pv-label">02 · YOUR TOP FIVE</div>
+        <div class="pv-empty-rows"><span>01 —</span><span>02 —</span><span>03 —</span><span>04 —</span><span>05 —</span></div>
+      </article>
+      <article class="pv-card pv-poster">
+        <div class="pv-label">03 · THE POSTER</div>
+        <div class="pv-poster-box"><span>YOUR WRAPPED<br>POSTER<br>1080 × 1350</span></div>
+        <p>Ready to post at the end.</p>
+      </article>
+      <article class="pv-card pv-stats">
+        <div class="pv-label">TOTAL PLAYTIME</div>
+        <div class="pv-big">—</div>
+        <div class="pv-stats-foot"><span>Titles · —</span><span>Launches · —</span></div>
+      </article>
+      <article class="pv-card pv-persona">
+        <div class="pv-label">YOUR GAMING PERSONALITY</div>
+        <div class="pv-persona-name">???</div>
+        <div class="pv-persona-tag">Your archetype shows up after you connect.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="start" class="start">
+    <div class="start-head">
+      <p class="section-kicker light">READY WHEN YOU ARE</p>
+      <h2 class="start-title">LET'S UNWRAP IT.</h2>
+      <p class="start-lead">Connect straight to your PS4 over GoldHEN FTP, or bring the files you already have. Takes about ten seconds.</p>
+    </div>
+    <div class="start-grid">
+      <div class="start-main">
+        <div id="saved-card" class="saved-ticket hidden">
+          <div class="ticket-left">
+            <div class="saved-top"><span class="pulse-dot"></span><span class="mono-label">SAVED RECAP READY</span></div>
+            <div class="saved-title">Welcome back. Your last recap is waiting.</div>
+            <div id="saved-meta" class="saved-meta"></div>
+          </div>
+          <div class="saved-actions">
+            <button id="btn-saved" class="btn btn-solid" type="button">Open saved recap <span aria-hidden="true">→</span></button>
+            <a class="btn btn-outline-dark" href="/api/export" download>Export data</a>
+          </div>
+        </div>
+
+        <div class="deck">
+          <div class="deck-head">
+            <span class="deck-num">01</span>
+            <div><h3>Connect to your PS4</h3><p>GoldHEN FTP · anonymous · port 2121</p></div>
+          </div>
+          <form id="connect-form" autocomplete="off">
+            <div class="field-row">
+              <label class="field field-host">
+                <span>PS4 IP ADDRESS</span>
+                <input id="host" name="host" type="text" inputmode="decimal" placeholder="192.168.1.13" spellcheck="false" required>
+              </label>
+              <label class="field field-port">
+                <span>FTP PORT</span>
+                <input id="port" name="port" type="number" value="2121" min="1" max="65535" inputmode="numeric">
+              </label>
+            </div>
+            <button id="connect-btn" class="btn btn-blue btn-wide" type="submit">
+              <span class="btn-label">Connect PS4</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <div id="status" class="status hidden" role="status" aria-live="polite">
+              <span class="spinner"></span><span id="status-text">Connecting…</span>
+            </div>
+            <div id="error" class="error-box hidden" role="alert"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="start-side">
+        <div class="deck">
+          <div class="deck-head">
+            <span class="deck-num">02</span>
+            <div><h3>Or bring your files</h3><p>Stats · app.db · orbisRPC ledger · export</p></div>
+          </div>
+          <div class="import-zone">
+            <input id="import-input" type="file" multiple accept=".ini,.db,.log,.json" hidden>
+            <p class="drop-title">Drop files here</p>
+            <p class="drop-sub">GoldHEN <code>.ini</code> stats · <code>app.db</code> · orbisRPC <code>playtime.log</code> · Orbis Wrapped <code>.json</code></p>
+            <div class="import-actions">
+              <button id="import-pick" class="btn btn-outline-dark" type="button">Choose files</button>
+              <button id="import-btn" class="btn btn-blue" type="button" disabled>Build Wrapped</button>
+            </div>
+            <div id="import-names" class="import-names"></div>
+          </div>
+          <details class="help">
+            <summary>Where do I find these files?</summary>
+            <p>GoldHEN stats live in <code>/data/GoldHEN/stats</code> as <code>CUSA….ini</code> files. Game names come from <code>/system_data/priv/mms/app.db</code>. orbisRPC sessions live in <code>/data/orbisRPC/playtime.log</code>. With GoldHEN FTP on, the app reads them for you. Nothing is uploaded.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>ORBIS WRAPPED — a PS4 community project</span>
+    <a href="https://github.com/SirHumza" target="_blank" rel="noopener">Made by SirHumza ↗</a>
+    <span>Read-only on console · local only</span>
+  </footer>
+</main>
+
+<!-- GENERATING -->
+<div id="generating" class="overlay hidden" role="status" aria-live="polite">
+  <div class="gen-orb" aria-hidden="true"><span></span></div>
+  <div class="gen-brand">ORBIS <span>WRAPPED</span></div>
+  <div id="gen-title" class="gen-title">Pulling your story together…</div>
+  <div class="gen-progress"><i id="gen-bar"></i></div>
+  <ul id="gen-steps" class="gen-steps"></ul>
+</div>
+
+<!-- EXPERIENCE -->
+<main id="experience" class="hidden" aria-live="polite">
+  <header class="exp-top">
+    <div id="progress" class="progress" aria-label="Story progress"></div>
+    <button id="menu-btn" class="icon-btn" type="button" aria-label="Back to menu" title="Back to menu">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 10v9h12v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+  <div id="slides" class="deck-slides"></div>
+  <nav id="nav" class="exp-nav" aria-label="Story navigation">
+    <button id="prev-btn" class="nav-btn" type="button" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Back</span>
+    </button>
+    <div id="counter" class="nav-counter"><span id="cur-num">01</span><i>/</i><span id="total-num">01</span></div>
+    <button id="next-btn" class="nav-btn nav-next" type="button" aria-label="Next slide">
+      <span>Next</span>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>

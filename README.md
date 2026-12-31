@@ -36,3 +36,7 @@ npm test
 ```
 
 The parser and aggregation tests use Node's built-in test runner.
+
+## Desktop and Python app
+
+A Tauri desktop app and local Python server version (with FTP support) lives in this repo too. See [DESKTOP.md](DESKTOP.md).

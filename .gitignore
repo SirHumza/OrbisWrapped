@@ -1,0 +1,14 @@
+data/
+__pycache__/
+*.pyc
+.DS_Store
+.build-venv/
+.build-venv311/
+build/
+desktop/node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+desktop/src-tauri/resources/orbis-server/
+desktop/src-tauri/binaries/
+*.log
+release/
