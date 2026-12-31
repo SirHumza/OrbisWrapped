@@ -9,6 +9,7 @@ Real games. Real hours. No guesswork.</p>
 
 <p align="center">
   <a href="https://github.com/SirHumza/OrbisWrapped/actions/workflows/desktop.yml"><img alt="Desktop builds" src="https://github.com/SirHumza/OrbisWrapped/actions/workflows/desktop.yml/badge.svg"></a>
+  <a href="https://discord.gg/BWEyfcT7ZQ"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white"></a>
 </p>
 
 ---
@@ -30,6 +31,8 @@ Not a dashboard. A story.
 - **A saved recap** — come back later, reopen it, export it, or import it on another computer.
 
 No account. No cloud. No analytics. Nothing leaves your machine.
+
+Questions, feedback, or just want to show off your poster? [Jump into the Discord](https://discord.gg/BWEyfcT7ZQ).
 
 ## Download
 
@@ -128,5 +131,5 @@ python3 -m unittest discover -s tests -v
 
 <p align="center">
   Built for the PS4 community by <a href="https://github.com/SirHumza">SirHumza</a>.<br>
-  Not affiliated with Sony or PlayStation.
+  <a href="https://discord.gg/BWEyfcT7ZQ">Join the Discord</a> · Not affiliated with Sony or PlayStation.
 </p>
