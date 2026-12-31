@@ -1,3 +1,4 @@
+// Validated against browser import fixtures and Node's built-in test runner.
 /* Orbis Wrapped data engine — browser-safe, dependency-free. */
 export const VERSION = 1;
 const clean = value => String(value ?? "").replace(/[\u0000-\u001f]/g, " ").trim();
